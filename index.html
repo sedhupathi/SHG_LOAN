@@ -1,0 +1,993 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>PDF Form Input for 20 Members</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<style>
+    body {
+      background-color: #f0f2f5;
+      font-family: Arial, sans-serif;
+    }
+    .form-container {
+      max-width: 100%;
+      margin: 20px auto;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .member-row {
+      border-bottom: 1px solid #dee2e6;
+      padding: 10px 0;
+    }
+    .member-label {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .form-control, .form-select {
+      font-size: 0.9rem;
+      padding: 4px 8px;
+    }
+    .row {
+      white-space: nowrap;
+    }
+    .d-flex.overflow-auto {
+      padding-bottom: 10px;
+    }
+
+    input:invalid {
+      border: 2px solid red;
+    }
+
+    input:valid {
+      border: 2px solid #808080;
+    }
+
+    .error-message {
+      color: red;
+      font-size: 0.9em;
+      display: none;
+    }
+
+    input:invalid + .error-message {
+      display: block;
+    }
+
+    label {
+      display: block;          /* labels are inline by default */
+      text-align: left;      /* center the text inside the label */
+      margin-left: 8px;
+    }
+
+
+
+  </style>
+<link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="container-fluid form-container">
+<h4 class="text-center mb-4">SHG LOAN APPLICATION FORM</h4>
+<form id="pdfForm">
+<div class="row member-row">
+<div class="col-12 member-label">SHG DETAILS</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1">
+  <label for="BRANCH_NAME">BRANCH Name</label>
+  <input class="form-control" name="BRANCH_NAME" placeholder="BRANCH Name" type="text"/></div>
+<div class="col-md-1">
+  <label for="SHG_NAME">SHG Name</label>
+  <input class="form-control" name="SHG_NAME" placeholder="SHG Name" type="text"/></div>
+<div class="col-md-1">
+  <label for="SHG_VILLAGE">SHG Village</label>
+  <input class="form-control" name="SHG_VILLAGE" placeholder="SHG Village" type="text"/></div>
+<div class="col-md-2">
+  <label for="SHG_ADDRESS">SHG Full Add</label>
+  <input class="form-control" name="SHG_ADDRESS" placeholder="SHG Full Add" type="text"/></div>
+<div class="col-md-1">
+  <label for="SHG_DOF">Dt of formation</label>
+  <input class="form-control" name="SHG_DOF" placeholder="Dt of formation" type="text"/></div>
+<div class="col-md-1">
+  <label for="SHG_MEM">Total MEM</label>
+  <input class="form-control" name="SHG_MEM" placeholder="Tot MEM" type="text"/></div>
+<div class="col-md-1">
+  <label for="APP_DATE">APPLIC DATE</label>
+  <input class="form-control" name="APP_DATE" placeholder="APP DATE" type="text"/></div>
+<div class="col-md-1">
+  <label for="SAN_DT">SANCTION DATE</label>
+  <input class="form-control" name="SAN_DT" placeholder="SANC DATE" type="text"/></div>
+<div class="col-md-1">
+  <label for="SUPPORTING_AGENCY">SUPP AGENCY</label>
+  <input class="form-control" name="SUPPORTING_AGENCY" placeholder="SUPP AGENCY" type="text"/></div>
+<div class="col-md-2">
+  <label for="NAME_ADD_NGO">NGO NAME & ADDRESS</label>
+  <input class="form-control" name="NAME_ADD_NGO" placeholder="NGO NAME ADD" type="text"/></div>
+<div class="col-md-1">
+  <label for="NGO_PHONE">NGO PHONE</label>
+  <input class="form-control" name="NGO_PHONE" placeholder="NGO PHONE" type="text"/></div>
+<div class="col-md-1">
+  <label for="NGO_EMAIL">NGO EMAIL</label>
+  <input class="form-control" name="NGO_EMAIL" placeholder="NGO EMAIL" type="text"/></div>
+<div class="col-md-1">
+  <label for="SHG_SB">SHG SB A/c</label>
+  <input class="form-control" name="SHG_SB" placeholder="SHG SB A/c" type="text"/></div>
+<div class="col-md-1">
+  <label for="SHG_LOAN_NO">SHG LOAN A/c</label>
+  <input class="form-control" name="SHG_LOAN_NO" placeholder="SHG LOAN A/c" type="text"/></div>
+<div class="col-md-1">
+  <label for="LOAN_AMT">SANC LOAN AMT</label>
+  <input class="form-control" name="LOAN_AMT" placeholder="SAN LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1">
+  <label for="BASE_RATE">MCLR Rate</label>
+  <input class="form-control" name="BASE_RATE" placeholder="MCLR Rate" type="text"/></div>
+<div class="col-md-1">
+  <label for="FAC_INT">FACT SPREAD</label>
+  <input class="form-control" name="FAC_INT" placeholder="FACT SPREAD" type="text"/></div>
+<div class="col-md-1">
+  <label for="ROI_TOTAL">ROI TOTAL</label>
+  <input class="form-control" name="ROI_TOTAL" placeholder="ROI TOTAL" type="text"/></div>
+<div class="col-md-2">
+  <label for="E_MAIL">E mail to receive the document</label>
+  <input class="form-control" name="E_MAIL" placeholder="E mail to receive the document" type="text"/></div>
+<div class="col-md-1">
+  <label for="RESTS">RESTS</label>
+  <select class="form-select" id="RESTS" name="RESTS">
+    <option disabled="" selected="" value="">RESTS</option>
+    <option>MONTHLY</option>
+    <option>QUARTERLY</option>
+    <option>HALF-YEARLY</option>
+    <option>YEARLY</option>
+  </select>
+</div>
+<div class="col-md-1">
+  <label for="REP_MON">REPAY in MONTHS</label>
+  <input class="form-control" name="REP_MON" placeholder="REPAY MONTHS" type="text"/></div>
+</div>
+</div>
+<div class="row member-row">
+<div class="col-12 member-label">SHG Member 1</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1"><input class="form-control" name="NAME_1" placeholder="Name" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="S_W_1" placeholder="Father's Name" type="text"/></div>
+<div class="col-md-2"><input class="form-control" name="ADD_1" placeholder="Address" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="SEX_1" name="SEX_1">
+<option disabled="" selected="" value="">Gender</option>
+<option value="MALE">MALE</option>
+<option selected="" value="FEMALE">FEMALE</option>
+<option value="OTHER">OTHER</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" id="DOB_1" name="DOB_1" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="PAN_V_1" placeholder="PAN" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="AAD_1" placeholder="Aadhaar" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="CAT_1" name="CAT_1" required="">
+<option disabled="" selected="" value="">Category</option>
+<option>OC</option>
+<option>BC</option>
+<option>MBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>General</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="SB_1" placeholder="SB Acc" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="MOB_1" placeholder="Mobile" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="OCC_1" name="OCC_1">
+<option disabled="" selected="" value="">Occupation</option>
+<option selected="" value="AGRI">AGRI</option>
+<option value="OTHERS">OTHERS</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="IND_AMT_1" placeholder="IND LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="IND_REP_AMT_1" placeholder="IND REPAY AMOUNT" type="text"/></div>
+</div>
+</div>
+<div class="row member-row">
+<div class="col-12 member-label">SHG Member 2</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1"><input class="form-control" name="NAME_2" placeholder="Name" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="S_W_2" placeholder="Father's Name" type="text"/></div>
+<div class="col-md-2"><input class="form-control" name="ADD_2" placeholder="Address" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="SEX_2" name="SEX_2">
+<option disabled="" selected="" value="">Gender</option>
+<option value="MALE">MALE</option>
+<option value="FEMALE">FEMALE</option>
+<option value="OTHER">OTHER</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" id="DOB_2" name="DOB_2" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="PAN_V_2" placeholder="PAN" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="AAD_2" placeholder="Aadhaar" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="CAT_2" name="CAT_2" required="">
+<option disabled="" selected="" value="">Category</option>
+<option>OC</option>
+<option>BC</option>
+<option>MBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>General</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="SB_2" placeholder="SB Acc" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="MOB_2" placeholder="Mobile" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="OCC_2" name="OCC_2">
+<option disabled="" selected="" value="">Occupation</option>
+<option value="AGRI">AGRI</option>
+<option value="OTHERS">OTHERS</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="IND_AMT_2" placeholder="IND LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="IND_REP_AMT_2" placeholder="IND REPAY AMOUNT" type="text"/></div>
+</div>
+</div>
+<div class="row member-row">
+<div class="col-12 member-label">SHG Member 3</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1"><input class="form-control" name="NAME_3" placeholder="Name" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="S_W_3" placeholder="Father's Name" type="text"/></div>
+<div class="col-md-2"><input class="form-control" name="ADD_3" placeholder="Address" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="SEX_3" name="SEX_3">
+<option value="">Gender</option>
+<option value="MALE">MALE</option>
+<option value="FEMALE">FEMALE</option>
+<option value="OTHER">OTHER</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" id="DOB_3" name="DOB_3" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="PAN_V_3" placeholder="PAN" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="AAD_3" placeholder="Aadhaar" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="CAT_3" name="CAT_3" required="">
+<option disabled="" selected="" value="">Category</option>
+<option>OC</option>
+<option>BC</option>
+<option>MBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>General</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="SB_3" placeholder="SB Acc" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="MOB_3" placeholder="Mobile" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="OCC_3" name="OCC_3">
+<option disabled="" selected="" value="">Occupation</option>
+<option value="AGRI">AGRI</option>
+<option value="OTHERS">OTHERS</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="IND_AMT_3" placeholder="IND LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="IND_REP_AMT_3" placeholder="IND REPAY AMOUNT" type="text"/></div>
+</div>
+</div>
+<div class="row member-row">
+<div class="col-12 member-label">Member 4</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1"><input class="form-control" name="NAME_4" placeholder="Name" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="S_W_4" placeholder="Father's Name" type="text"/></div>
+<div class="col-md-2"><input class="form-control" name="ADD_4" placeholder="Address" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="SEX_4" name="SEX_4">
+<option disabled="" selected="" value="">Gender</option>
+<option value="MALE">MALE</option>
+<option value="FEMALE">FEMALE</option>
+<option value="OTHER">OTHER</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" id="DOB_4" name="DOB_4" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="PAN_V_4" placeholder="PAN" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="AAD_4" placeholder="Aadhaar" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="CAT_4" name="CAT_4" required="">
+<option disabled="" selected="" value="">Category</option>
+<option>OC</option>
+<option>BC</option>
+<option>MBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>General</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="SB_4" placeholder="SB Acc" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="MOB_4" placeholder="Mobile" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="OCC_4" name="OCC_4">
+<option disabled="" selected="" value="">Occupation</option>
+<option value="AGRI">AGRI</option>
+<option value="OTHERS">OTHERS</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="IND_AMT_4" placeholder="IND LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="IND_REP_AMT_4" placeholder="IND REPAY AMOUNT" type="text"/></div>
+</div>
+</div>
+<div class="row member-row">
+<div class="col-12 member-label">Member 5</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1"><input class="form-control" name="NAME_5" placeholder="Name" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="S_W_5" placeholder="Father's Name" type="text"/></div>
+<div class="col-md-2"><input class="form-control" name="ADD_5" placeholder="Address" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="SEX_5" name="SEX_5">
+<option disabled="" selected="" value="">Gender</option>
+<option value="MALE">MALE</option>
+<option value="FEMALE">FEMALE</option>
+<option value="OTHER">OTHER</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" id="DOB_5" name="DOB_5" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="PAN_V_5" placeholder="PAN" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="AAD_5" placeholder="Aadhaar" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="CAT_5" name="CAT_5" required="">
+<option disabled="" selected="" value="">Category</option>
+<option>OC</option>
+<option>BC</option>
+<option>MBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>General</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="SB_5" placeholder="SB Acc" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="MOB_5" placeholder="Mobile" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="OCC_5" name="OCC_5">
+<option disabled="" selected="" value="">Occupation</option>
+<option value="AGRI">AGRI</option>
+<option value="OTHERS">OTHERS</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="IND_AMT_5" placeholder="IND LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="IND_REP_AMT_5" placeholder="IND REPAY AMOUNT" type="text"/></div>
+</div>
+</div>
+<div class="row member-row">
+<div class="col-12 member-label">Member 6</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1"><input class="form-control" name="NAME_6" placeholder="Name" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="S_W_6" placeholder="Father's Name" type="text"/></div>
+<div class="col-md-2"><input class="form-control" name="ADD_6" placeholder="Address" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="SEX_6" name="SEX_6">
+<option disabled="" selected="" value="">Gender</option>
+<option value="MALE">MALE</option>
+<option value="FEMALE">FEMALE</option>
+<option value="OTHER">OTHER</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" id="DOB_6" name="DOB_6" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="PAN_V_6" placeholder="PAN" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="AAD_6" placeholder="Aadhaar" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="CAT_6" name="CAT_6">
+<option disabled="" selected="" value="">Category</option>
+<option>OC</option>
+<option>BC</option>
+<option>MBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>General</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="SB_6" placeholder="SB Acc" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="MOB_6" placeholder="Mobile" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="OCC_6" name="OCC_6">
+<option disabled="" selected="" value="">Occupation</option>
+<option value="AGRI">AGRI</option>
+<option value="OTHERS">OTHERS</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="IND_AMT_6" placeholder="IND LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="IND_REP_AMT_6" placeholder="IND REPAY AMOUNT" type="text"/></div>
+</div>
+</div>
+<div class="row member-row">
+<div class="col-12 member-label">Member 7</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1"><input class="form-control" name="NAME_7" placeholder="Name" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="S_W_7" placeholder="Father's Name" type="text"/></div>
+<div class="col-md-2"><input class="form-control" name="ADD_7" placeholder="Address" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="SEX_7" name="SEX_7">
+<option disabled="" selected="" value="">Gender</option>
+<option value="MALE">MALE</option>
+<option value="FEMALE">FEMALE</option>
+<option value="OTHER">OTHER</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" id="DOB_7" name="DOB_7" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="PAN_V_7" placeholder="PAN" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="AAD_7" placeholder="Aadhaar" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="CAT_7" name="CAT_7">
+<option disabled="" selected="" value="">Category</option>
+<option>OC</option>
+<option>BC</option>
+<option>MBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>General</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="SB_7" placeholder="SB Acc" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="MOB_7" placeholder="Mobile" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="OCC_7" name="OCC_7">
+<option disabled="" selected="" value="">Occupation</option>
+<option value="AGRI">AGRI</option>
+<option value="OTHERS">OTHERS</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="IND_AMT_7" placeholder="IND LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="IND_REP_AMT_7" placeholder="IND REPAY AMOUNT" type="text"/></div>
+</div>
+</div>
+<div class="row member-row">
+<div class="col-12 member-label">Member 8</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1"><input class="form-control" name="NAME_8" placeholder="Name" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="S_W_8" placeholder="Father's Name" type="text"/></div>
+<div class="col-md-2"><input class="form-control" name="ADD_8" placeholder="Address" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="SEX_8" name="SEX_8">
+<option disabled="" selected="" value="">Gender</option>
+<option value="MALE">MALE</option>
+<option value="FEMALE">FEMALE</option>
+<option value="OTHER">OTHER</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" id="DOB_8" name="DOB_8" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="PAN_V_8" placeholder="PAN" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="AAD_8" placeholder="Aadhaar" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="CAT_8" name="CAT_8">
+<option disabled="" selected="" value="">Category</option>
+<option>OC</option>
+<option>BC</option>
+<option>MBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>General</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="SB_8" placeholder="SB Acc" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="MOB_8" placeholder="Mobile" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="OCC_8" name="OCC_8">
+<option disabled="" selected="" value="">Occupation</option>
+<option value="AGRI">AGRI</option>
+<option value="OTHERS">OTHERS</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="IND_AMT_8" placeholder="IND LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="IND_REP_AMT_8" placeholder="IND REPAY AMOUNT" type="text"/></div>
+</div>
+</div>
+<div class="row member-row">
+<div class="col-12 member-label">Member 9</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1"><input class="form-control" name="NAME_9" placeholder="Name" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="S_W_9" placeholder="Father's Name" type="text"/></div>
+<div class="col-md-2"><input class="form-control" name="ADD_9" placeholder="Address" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="SEX_9" name="SEX_9">
+<option disabled="" selected="" value="">Gender</option>
+<option value="MALE">MALE</option>
+<option value="FEMALE">FEMALE</option>
+<option value="OTHER">OTHER</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" id="DOB_9" name="DOB_9" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="PAN_V_9" placeholder="PAN" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="AAD_9" placeholder="Aadhaar" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="CAT_9" name="CAT_9">
+<option disabled="" selected="" value="">Category</option>
+<option>OC</option>
+<option>BC</option>
+<option>MBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>General</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="SB_9" placeholder="SB Acc" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="MOB_9" placeholder="Mobile" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="OCC_9" name="OCC_9">
+<option disabled="" selected="" value="">Occupation</option>
+<option value="AGRI">AGRI</option>
+<option value="OTHERS">OTHERS</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="IND_AMT_9" placeholder="IND LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="IND_REP_AMT_9" placeholder="IND REPAY AMOUNT" type="text"/></div>
+</div>
+</div>
+<div class="row member-row">
+<div class="col-12 member-label">Member 10</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1"><input class="form-control" name="NAME_10" placeholder="Name" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="S_W_10" placeholder="Father's Name" type="text"/></div>
+<div class="col-md-2"><input class="form-control" name="ADD_10" placeholder="Address" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="SEX_10" name="SEX_10">
+<option disabled="" selected="" value="">Gender</option>
+<option value="MALE">MALE</option>
+<option value="FEMALE">FEMALE</option>
+<option value="OTHER">OTHER</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" id="DOB_10" name="DOB_10" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="PAN_V_10" placeholder="PAN" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="AAD_10" placeholder="Aadhaar" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="CAT_10" name="CAT_10">
+<option disabled="" selected="" value="">Category</option>
+<option>OC</option>
+<option>BC</option>
+<option>MBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>General</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="SB_10" placeholder="SB Acc" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="MOB_10" placeholder="Mobile" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="OCC_10" name="OCC_10">
+<option disabled="" selected="" value="">Occupation</option>
+<option value="AGRI">AGRI</option>
+<option value="OTHERS">OTHERS</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="IND_AMT_10" placeholder="IND LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="IND_REP_AMT_10" placeholder="IND REPAY AMOUNT" type="text"/></div>
+</div>
+</div>
+<div class="row member-row">
+<div class="col-12 member-label">Member 11</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1"><input class="form-control" name="NAME_11" placeholder="Name" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="S_W_11" placeholder="Father's Name" type="text"/></div>
+<div class="col-md-2"><input class="form-control" name="ADD_11" placeholder="Address" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="SEX_11" name="SEX_11">
+<option disabled="" selected="" value="">Gender</option>
+<option value="MALE">MALE</option>
+<option value="FEMALE">FEMALE</option>
+<option value="OTHER">OTHER</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" id="DOB_11" name="DOB_11" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="PAN_V_11" placeholder="PAN" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="AAD_11" placeholder="Aadhaar" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="CAT_11" name="CAT_11">
+<option disabled="" selected="" value="">Category</option>
+<option>OC</option>
+<option>BC</option>
+<option>MBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>General</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="SB_11" placeholder="SB Acc" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="MOB_11" placeholder="Mobile" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="OCC_11" name="OCC_11">
+<option disabled="" selected="" value="">Occupation</option>
+<option value="AGRI">AGRI</option>
+<option value="OTHERS">OTHERS</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="IND_AMT_11" placeholder="IND LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="IND_REP_AMT_11" placeholder="IND REPAY AMOUNT" type="text"/></div>
+</div>
+</div>
+<div class="row member-row">
+<div class="col-12 member-label">Member 12</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1"><input class="form-control" name="NAME_12" placeholder="Name" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="S_W_12" placeholder="Father's Name" type="text"/></div>
+<div class="col-md-2"><input class="form-control" name="ADD_12" placeholder="Address" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="SEX_12" name="SEX_12">
+<option disabled="" selected="" value="">Gender</option>
+<option value="MALE">MALE</option>
+<option value="FEMALE">FEMALE</option>
+<option value="OTHER">OTHER</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" id="DOB_12" name="DOB_12" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="PAN_V_12" placeholder="PAN" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="AAD_12" placeholder="Aadhaar" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="CAT_12" name="CAT_12">
+<option disabled="" selected="" value="">Category</option>
+<option>OC</option>
+<option>BC</option>
+<option>MBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>General</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="SB_12" placeholder="SB Acc" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="MOB_12" placeholder="Mobile" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="OCC_12" name="OCC_12">
+<option disabled="" selected="" value="">Occupation</option>
+<option value="AGRI">AGRI</option>
+<option value="OTHERS">OTHERS</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="IND_AMT_12" placeholder="IND LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="IND_REP_AMT_12" placeholder="IND REPAY AMOUNT" type="text"/></div>
+</div>
+</div>
+<div class="row member-row">
+<div class="col-12 member-label">Member 13</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1"><input class="form-control" name="NAME_13" placeholder="Name" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="S_W_13" placeholder="Father's Name" type="text"/></div>
+<div class="col-md-2"><input class="form-control" name="ADD_13" placeholder="Address" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="SEX_13" name="SEX_13">
+<option disabled="" selected="" value="">Gender</option>
+<option value="MALE">MALE</option>
+<option value="FEMALE">FEMALE</option>
+<option value="OTHER">OTHER</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" id="DOB_13" name="DOB_13" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="PAN_V_13" placeholder="PAN" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="AAD_13" placeholder="Aadhaar" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="CAT_13" name="CAT_13">
+<option disabled="" selected="" value="">Category</option>
+<option>OC</option>
+<option>BC</option>
+<option>MBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>General</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="SB_13" placeholder="SB Acc" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="MOB_13" placeholder="Mobile" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="OCC_13" name="OCC_13">
+<option disabled="" selected="" value="">Occupation</option>
+<option value="AGRI">AGRI</option>
+<option value="OTHERS">OTHERS</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="IND_AMT_13" placeholder="IND LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="IND_REP_AMT_13" placeholder="IND REPAY AMOUNT" type="text"/></div>
+</div>
+</div>
+<div class="row member-row">
+<div class="col-12 member-label">Member 14</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1"><input class="form-control" name="NAME_14" placeholder="Name" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="S_W_14" placeholder="Father's Name" type="text"/></div>
+<div class="col-md-2"><input class="form-control" name="ADD_14" placeholder="Address" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="SEX_14" name="SEX_14">
+<option disabled="" selected="" value="">Gender</option>
+<option value="MALE">MALE</option>
+<option value="FEMALE">FEMALE</option>
+<option value="OTHER">OTHER</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" id="DOB_14" name="DOB_14" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="PAN_V_14" placeholder="PAN" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="AAD_14" placeholder="Aadhaar" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="CAT_14" name="CAT_14">
+<option disabled="" selected="" value="">Category</option>
+<option>OC</option>
+<option>BC</option>
+<option>MBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>General</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="SB_14" placeholder="SB Acc" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="MOB_14" placeholder="Mobile" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="OCC_14" name="OCC_14">
+<option disabled="" selected="" value="">Occupation</option>
+<option value="AGRI">AGRI</option>
+<option value="OTHERS">OTHERS</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="IND_AMT_14" placeholder="IND LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="IND_REP_AMT_14" placeholder="IND REPAY AMOUNT" type="text"/></div>
+</div>
+</div>
+<div class="row member-row">
+<div class="col-12 member-label">Member 15</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1"><input class="form-control" name="NAME_15" placeholder="Name" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="S_W_15" placeholder="Father's Name" type="text"/></div>
+<div class="col-md-2"><input class="form-control" name="ADD_15" placeholder="Address" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="SEX_15" name="SEX_15">
+<option disabled="" selected="" value="">Gender</option>
+<option value="MALE">MALE</option>
+<option value="FEMALE">FEMALE</option>
+<option value="OTHER">OTHER</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" id="DOB_15" name="DOB_15" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="PAN_V_15" placeholder="PAN" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="AAD_15" placeholder="Aadhaar" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="CAT_15" name="CAT_15">
+<option disabled="" selected="" value="">Category</option>
+<option>OC</option>
+<option>BC</option>
+<option>MBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>General</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="SB_15" placeholder="SB Acc" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="MOB_15" placeholder="Mobile" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="OCC_15" name="OCC_15">
+<option disabled="" selected="" value="">Occupation</option>
+<option value="AGRI">AGRI</option>
+<option value="OTHERS">OTHERS</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="IND_AMT_15" placeholder="IND LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="IND_REP_AMT_15" placeholder="IND REPAY AMOUNT" type="text"/></div>
+</div>
+</div>
+<div class="row member-row">
+<div class="col-12 member-label">Member 16</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1"><input class="form-control" name="NAME_16" placeholder="Name" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="S_W_16" placeholder="Father's Name" type="text"/></div>
+<div class="col-md-2"><input class="form-control" name="ADD_16" placeholder="Address" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="SEX_16" name="SEX_16">
+<option disabled="" selected="" value="">Gender</option>
+<option value="MALE">MALE</option>
+<option value="FEMALE">FEMALE</option>
+<option value="OTHER">OTHER</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" id="DOB_16" name="DOB_16" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="PAN_V_16" placeholder="PAN" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="AAD_16" placeholder="Aadhaar" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="CAT_16" name="CAT_16">
+<option disabled="" selected="" value="">Category</option>
+<option>OC</option>
+<option>BC</option>
+<option>MBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>General</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="SB_16" placeholder="SB Acc" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="MOB_16" placeholder="Mobile" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="OCC_16" name="OCC_16">
+<option disabled="" selected="" value="">Occupation</option>
+<option value="AGRI">AGRI</option>
+<option value="OTHERS">OTHERS</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="IND_AMT_16" placeholder="IND LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="IND_REP_AMT_16" placeholder="IND REPAY AMOUNT" type="text"/></div>
+</div>
+</div>
+<div class="row member-row">
+<div class="col-12 member-label">Member 17</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1"><input class="form-control" name="NAME_17" placeholder="Name" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="S_W_17" placeholder="Father's Name" type="text"/></div>
+<div class="col-md-2"><input class="form-control" name="ADD_17" placeholder="Address" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="SEX_17" name="SEX_17">
+<option disabled="" selected="" value="">Gender</option>
+<option value="MALE">MALE</option>
+<option value="FEMALE">FEMALE</option>
+<option value="OTHER">OTHER</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" id="DOB_17" name="DOB_17" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="PAN_V_17" placeholder="PAN" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="AAD_17" placeholder="Aadhaar" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="CAT_17" name="CAT_17">
+<option disabled="" selected="" value="">Category</option>
+<option>OC</option>
+<option>BC</option>
+<option>MBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>General</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="SB_17" placeholder="SB Acc" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="MOB_17" placeholder="Mobile" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="OCC_17" name="OCC_17">
+<option disabled="" selected="" value="">Occupation</option>
+<option value="AGRI">AGRI</option>
+<option value="OTHERS">OTHERS</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="IND_AMT_17" placeholder="IND LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="IND_REP_AMT_17" placeholder="IND REPAY AMOUNT" type="text"/></div>
+</div>
+</div>
+<div class="row member-row">
+<div class="col-12 member-label">Member 18</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1"><input class="form-control" name="NAME_18" placeholder="Name" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="S_W_18" placeholder="Father's Name" type="text"/></div>
+<div class="col-md-2"><input class="form-control" name="ADD_18" placeholder="Address" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="SEX_18" name="SEX_18">
+<option disabled="" selected="" value="">Gender</option>
+<option value="MALE">MALE</option>
+<option value="FEMALE">FEMALE</option>
+<option value="OTHER">OTHER</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" id="DOB_18" name="DOB_18" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="PAN_V_18" placeholder="PAN" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="AAD_18" placeholder="Aadhaar" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="CAT_18" name="CAT_18">
+<option disabled="" selected="" value="">Category</option>
+<option>OC</option>
+<option>BC</option>
+<option>MBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>General</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="SB_18" placeholder="SB Acc" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="MOB_18" placeholder="Mobile" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="OCC_18" name="OCC_18">
+<option disabled="" selected="" value="">Occupation</option>
+<option value="AGRI">AGRI</option>
+<option value="OTHERS">OTHERS</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="IND_AMT_18" placeholder="IND LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="IND_REP_AMT_18" placeholder="IND REPAY AMOUNT" type="text"/></div>
+</div>
+</div>
+<div class="row member-row">
+<div class="col-12 member-label">Member 19</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1"><input class="form-control" name="NAME_19" placeholder="Name" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="S_W_19" placeholder="Father's Name" type="text"/></div>
+<div class="col-md-2"><input class="form-control" name="ADD_19" placeholder="Address" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="SEX_19" name="SEX_19">
+<option disabled="" selected="" value="">Gender</option>
+<option value="MALE">MALE</option>
+<option value="FEMALE">FEMALE</option>
+<option value="OTHER">OTHER</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" id="DOB_19" name="DOB_19" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="PAN_V_19" placeholder="PAN" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="AAD_19" placeholder="Aadhaar" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="CAT_19" name="CAT_19">
+<option disabled="" selected="" value="">Category</option>
+<option>OC</option>
+<option>BC</option>
+<option>MBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>General</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="SB_19" placeholder="SB Acc" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="MOB_19" placeholder="Mobile" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="OCC_19" name="OCC_19">
+<option disabled="" selected="" value="">Occupation</option>
+<option value="AGRI">AGRI</option>
+<option value="OTHERS">OTHERS</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="IND_AMT_19" placeholder="IND LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="IND_REP_AMT_19" placeholder="IND REPAY AMOUNT" type="text"/></div>
+</div>
+</div>
+<div class="row member-row">
+<div class="col-12 member-label">Member 20</div>
+<div class="d-flex flex-nowrap overflow-auto">
+<div class="col-md-1"><input class="form-control" name="NAME_20" placeholder="Name" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="S_W_20" placeholder="Father's Name" type="text"/></div>
+<div class="col-md-2"><input class="form-control" name="ADD_20" placeholder="Address" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="SEX_20" name="SEX_20">
+<option disabled="" selected="" value="">Gender</option>
+<option value="MALE">MALE</option>
+<option value="FEMALE">FEMALE</option>
+<option value="OTHER">OTHER</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" id="DOB_20" name="DOB_20" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="PAN_V_20" placeholder="PAN" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="AAD_20" placeholder="Aadhaar" type="text"/></div>
+<div class="col-md-1">
+<select class="form-select" id="CAT_20" name="CAT_20">
+<option disabled="" selected="" value="">Category</option>
+<option>OC</option>
+<option>BC</option>
+<option>MBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>General</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="SB_20" placeholder="SB Acc" type="text"/></div>
+<div class="col-md-1"><input class="form-control" maxlength="10" name="MOB_20" pattern="[0-9]{10}" placeholder="Mobile" type="text"/></div>
+<div class="error-message">Please enter a valid 10-digit mobile number.</div>
+<div class="col-md-1">
+<select class="form-select" id="OCC_20" name="OCC_20">
+<option disabled="" selected="" value="">Occupation</option>
+<option value="AGRI">AGRI</option>
+<option value="OTHERS">OTHERS</option>
+</select>
+</div>
+<div class="col-md-1"><input class="form-control" name="IND_AMT_20" placeholder="IND LOAN AMOUNT" type="text"/></div>
+<div class="col-md-1"><input class="form-control" name="IND_REP_AMT_20" placeholder="IND REPAY AMOUNT" type="text"/></div>
+</div>
+</div>
+<div class="text-center mt-4">
+<button class="btn btn-primary" onclick="fillPdfForm()" type="button">Submit</button>
+<button class="btn btn-primary" onclick="clearForm()" type="button">Clear</button>
+</div>
+</form>
+</div>
+<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+    for (let i = 1; i <= 20; i++) {
+      flatpickr(`#DOB_${i}`, {
+        dateFormat: "d/m/Y",
+        allowInput: true
+      });
+    }
+  </script>
+<script>
+    document.getElementById("mobile").addEventListener("input", function (e) {
+        this.value = this.value.replace(/[^0-9]/g, '');
+      });
+  </script>
+<script src="custom.js"></script>
+</body>
+</html>
